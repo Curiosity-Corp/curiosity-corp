@@ -75,3 +75,52 @@ for (const { path, what } of PAGES) {
     expect(problems, 'console errors, uncaught exceptions and failed assets').toEqual([]);
   });
 }
+
+// Newsletter sign-ups must never go back to the pre-rebrand Tao Learning Mailchimp list
+// (Curiosity-Corp/curiosity-corp#24): these 17 pages carried a form that posted to
+// taolearning.us3.list-manage.com until !8 removed it. Read-only: forms are inspected, never submitted.
+const FORMER_MAILCHIMP_PAGES: ReadonlyArray<string> = [
+  '/index.html',
+  '/about/pedagogy.html',
+  '/cause/iblossom.html',
+  '/get-involved/volunteer.html',
+  '/impact/mission.html',
+  '/info/index.html',
+  '/info/mail.html',
+  '/info/mail_orig.html',
+  '/info/mailnew.html',
+  '/info/tli_invitation.html',
+  '/info/welcome.html',
+  '/info/welcome2.html',
+  '/partner/corporation.html',
+  '/partner/higher-education.html',
+  '/partner/ngo.html',
+  '/partner/research.html',
+  '/partner/sme.html',
+];
+
+const THIRD_PARTY_LIST = /(^|\.)(list-manage\.com|chimpstatic\.com|mailchimp\.com)$/i;
+
+for (const path of FORMER_MAILCHIMP_PAGES) {
+  test(`${path} sends no sign-up to a third-party Mailchimp list (#24)`, async ({ page }) => {
+    const requests: string[] = [];
+    await page.route(BLOCKED, (route) => route.abort());
+    page.on('request', (request) => {
+      const { hostname } = new URL(request.url());
+      if (THIRD_PARTY_LIST.test(hostname)) requests.push(request.url());
+    });
+    const response = await page.goto(path, { waitUntil: 'load' });
+    expect(response?.status(), path).toBe(200);
+    // form.action is the resolved absolute URL, so relative and protocol-relative actions are covered.
+    const actions = await page.evaluate(() => Array.from(document.forms).map((form) => form.action));
+    const listActions = actions.filter((action) => {
+      try {
+        return THIRD_PARTY_LIST.test(new URL(action).hostname);
+      } catch {
+        return false;
+      }
+    });
+    expect(listActions, 'forms that post to a Mailchimp list').toEqual([]);
+    expect(requests, 'requests to Mailchimp hosts').toEqual([]);
+  });
+}
