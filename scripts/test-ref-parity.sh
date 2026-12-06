@@ -1,5 +1,5 @@
 #!/bin/sh
-# Test for scripts/ref-parity.sh (Curiosity-Corp/curiosity-corp#1). Builds throwaway source and
+# Test for scripts/ref-parity.sh (Curiosity-Corp/curiosity-corp#1, default-branch detection #5). Builds throwaway source and
 # destination repositories covering every state the check reports, then asserts on its table and
 # exit code. POSIX sh plus git; runs in CI (job ref-parity:test), needs no network.
 set -eu
@@ -89,6 +89,29 @@ set -e
 [ "$rc" -eq 1 ] || { echo "FAIL: expected exit 1 when master is not an ancestor, got $rc" >&2; fail=1; }
 assert_line "$work/out3" master diverged
 assert_line "$work/out3" master-ancestor no
+
+# 5. Source whose default branch is main (curiosityhive, curiosity-guide and the other #2-#5 repos):
+# with MASTER_BRANCH unset the ancestry check follows the source's default branch, not a missing master.
+git init -q -b main "$work/srcmain"
+git -C "$work/srcmain" commit -q --allow-empty -m base
+git clone -q --bare "$work/srcmain" "$work/dstmain.git"
+set +e
+sh "$check" "$work/srcmain" "$work/dstmain.git" >"$work/out5" 2>"$work/err5"
+rc=$?
+set -e
+cat "$work/out5"
+[ "$rc" -eq 0 ] || { echo "FAIL: expected exit 0 for an identical main-based copy, got $rc" >&2; cat "$work/err5" >&2; fail=1; }
+assert_line "$work/out5" main ok
+assert_line "$work/out5" master-ancestor yes
+if ! grep -q '^default-branch main$' "$work/out5"; then echo "FAIL: default branch main not reported" >&2; fail=1; fi
+
+# 6. An explicit MASTER_BRANCH still wins over the detected default: no master here, so exit 1.
+set +e
+MASTER_BRANCH=master sh "$check" "$work/srcmain" "$work/dstmain.git" >"$work/out6" 2>/dev/null
+rc=$?
+set -e
+[ "$rc" -eq 1 ] || { echo "FAIL: expected exit 1 with MASTER_BRANCH=master on a main-only repo, got $rc" >&2; fail=1; }
+assert_line "$work/out6" master-ancestor no
 
 # 4. Usage error: exit 2.
 set +e
