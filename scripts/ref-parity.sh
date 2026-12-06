@@ -5,13 +5,16 @@
 # sides into a throwaway bare repository and never writes to SOURCE or DEST.
 #
 # Usage: scripts/ref-parity.sh SOURCE DEST      (git URLs or local paths; credentials are git's own)
-#   MASTER_BRANCH  source default branch to check for ancestry (default: master)
+#   MASTER_BRANCH  source branch to check for ancestry (default: the source's default branch, read from
+#                  its HEAD; master when the source does not advertise one)
 #
 # Prints one row per source ref: "<ref> <source sha> <dest sha> <state>", tags as "tag:<name>".
 #   ok        DEST has the ref and the source tip is it or an ancestor of it
 #   diverged  DEST has the ref but not the source tip in its history (report it; never force-push)
 #   missing   DEST lacks the ref (create it additively)
-# Then "master-ancestor <source master> <dest master> yes|no". Destination-only refs are not listed.
+# Then "default-branch <name>" and "master-ancestor <source tip> <dest tip> yes|no" for that branch (the
+# row keeps its name for existing readers; #5: curiosityhive and the other main-based repos). Destination-only
+# refs are not listed.
 # Exit: 0 when nothing is missing and source master is an ancestor of dest master, 1 otherwise,
 # 2 on a usage or fetch error.
 set -eu
@@ -22,7 +25,18 @@ if [ "$#" -ne 2 ]; then
 fi
 source_repo=$1
 dest_repo=$2
-master=${MASTER_BRANCH:-master}
+
+default_branch() {
+  # The branch the source's HEAD points at ("ref: refs/heads/<name>\tHEAD" from ls-remote --symref).
+  git ls-remote --symref "$1" HEAD 2>/dev/null |
+    awk '$1 == "ref:" && $3 == "HEAD" { sub("^refs/heads/", "", $2); print $2; exit }' || true
+}
+if [ -n "${MASTER_BRANCH:-}" ]; then
+  master=$MASTER_BRANCH
+else
+  master=$(default_branch "$source_repo")
+  master=${master:-master}
+fi
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT INT TERM
@@ -69,6 +83,7 @@ for ref in $(r for-each-ref --format='%(refname)' refs/src/heads refs/src/tags);
   echo "$name $(short "$s") $(short "$d") $state"
 done
 
+echo "default-branch $master"
 s=$(commit_of "refs/src/heads/$master")
 d=$(commit_of "refs/dst/heads/$master")
 if [ -n "$s" ] && [ -n "$d" ] && r merge-base --is-ancestor "$s" "$d"; then
