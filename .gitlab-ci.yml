@@ -51,6 +51,32 @@ e2e:production:
       - e2e/test-results
     expire_in: 30 days
 
+# Unit test for scripts/ref-parity.sh, the read-only check behind the Centralize items (#1): does a
+# destination repository hold every branch and tag of its source at or past the source tip?
+ref-parity:test:
+  stage: preflight
+  # renovate: datasource=docker depName=alpine/git
+  image:
+    name: ${IMAGE_REGISTRY}/dockerhub-proxy/alpine/git:v2.54.1
+    entrypoint: [""]
+  needs: []
+  variables:
+    # The image's root filesystem may be read-only; keep the throwaway repositories in the build dir.
+    TMPDIR: "$CI_PROJECT_DIR/.tmp"
+  rules:
+    - if: '$PRODUCTION_E2E == "true"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - scripts/**/*
+        - .gitlab-ci.yml
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes:
+        - scripts/**/*
+  script:
+    - mkdir -p "$TMPDIR"
+    - sh scripts/test-ref-parity.sh
+
 # MR check for the production smoke itself: it must compile and list its tests (no browser, no network
 # beyond npm ci). The smoke runs only in PRODUCTION_E2E pipelines (e2e:production).
 e2e:list:

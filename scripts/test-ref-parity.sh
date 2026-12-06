@@ -33,7 +33,6 @@ git branch same
 git branch ahead
 git branch diverged
 git branch missing
-git branch diverged-tag-base
 cd "$work"
 
 git clone -q --bare "$work/src" "$work/dst.git"

@@ -33,3 +33,11 @@ commit of the last successful Pages deploy.
 - Never edit or delete `CNAME` on `gh-pages`.
 - MRs into `gh-pages` run the GitLab pipeline (launch-sequence `static-site.yml`), which fails on
   any new dead local link (`scripts/check_links.py`).
+
+## Repository centralization check
+
+`scripts/ref-parity.sh SOURCE DEST` (on `main`) checks, read-only, that a destination repository holds
+every branch and tag of its source at or past the source tip, and that source `master` is an ancestor of
+destination `master`. It reports each ref as ok, diverged or missing; it never pushes. It backs the
+"Centralize" items in the Curiosity-Corp milestone (first used for #1, TaoLearning/curiosity into
+Curiosity-Corp/ignite-curiosity). Its test, `scripts/test-ref-parity.sh`, runs in CI as `ref-parity:test`.
