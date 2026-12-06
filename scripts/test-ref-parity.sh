@@ -50,6 +50,8 @@ git -C "$work/dst.git" tag -d v2 >/dev/null
 # Source diverges on 'diverged' after the copy.
 git -C "$work/src" switch -q diverged
 git -C "$work/src" commit -q --allow-empty -m "source only"
+# Back to master: a source's HEAD is its default branch, which ref-parity.sh now follows (#5).
+git -C "$work/src" switch -q master
 git -C "$work/dstwork" fetch -q origin
 git -C "$work/dstwork" switch -q -c d2 origin/diverged
 git -C "$work/dstwork" commit -q --allow-empty -m "dest only"

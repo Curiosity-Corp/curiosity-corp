@@ -38,6 +38,7 @@ commit of the last successful Pages deploy.
 
 `scripts/ref-parity.sh SOURCE DEST` (on `main`) checks, read-only, that a destination repository holds
 every branch and tag of its source at or past the source tip, and that source `master` is an ancestor of
-destination `master`. It reports each ref as ok, diverged or missing; it never pushes. It backs the
+destination `master` (the source's default branch, so `main`-based repos such as curiosityhive work too;
+`MASTER_BRANCH` overrides it). It reports each ref as ok, diverged or missing; it never pushes. It backs the
 "Centralize" items in the Curiosity-Corp milestone (first used for #1, TaoLearning/curiosity into
 Curiosity-Corp/ignite-curiosity). Its test, `scripts/test-ref-parity.sh`, runs in CI as `ref-parity:test`.
