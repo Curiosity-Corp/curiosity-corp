@@ -26,7 +26,7 @@ Pages do **not** share includes/partials. The header, nav menu, and footer marku
 
 ## Don't touch / ignore
 
-- `*.orig` files (35 of them, e.g. `index.html.orig`, `causes.html.orig`) are merge-conflict leftovers — not source. Don't edit, reference, or rely on them.
+- `*.orig` files (25 of them, e.g. `causes.html.orig`) are merge-conflict leftovers — not source. Don't edit, reference, or rely on them.
 - `api/*.php` (Twitter OAuth, `tweet.php`) cannot run on GitHub Pages (static host has no PHP). Treat as inert; don't expect it to work.
 
 ## Local preview
