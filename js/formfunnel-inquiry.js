@@ -18,7 +18,7 @@
   'use strict';
 
   var ENDPOINT = 'https://door.taolearning.org/api/form';
-  var SITE_KEY = '6LcHIYcUAAAAAPnqH0iBwnDeFma0mWAMJKJHAoEO';
+  var SITE_KEY = '6LfgGVAuAAAAAH55qBkH_EjgQh_JEy8VcFecCE8A';
 
   function loadRecaptcha() {
     if (window.grecaptcha || document.querySelector('script[data-formfunnel-recaptcha]')) return;

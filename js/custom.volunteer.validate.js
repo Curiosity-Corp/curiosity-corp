@@ -140,7 +140,7 @@ function resetForm() {
 // this function handles success if form is valid
 function showSuccess() {
     grecaptcha.ready(function () {
-        grecaptcha.execute("6LcHIYcUAAAAAPnqH0iBwnDeFma0mWAMJKJHAoEO").then(function (token) {
+        grecaptcha.execute("6LfgGVAuAAAAAH55qBkH_EjgQh_JEy8VcFecCE8A").then(function (token) {
             document.querySelector('input[name=token]').value = token;
             var formEl = document.querySelector('form#volunteerForm');
             var body = new URLSearchParams(new FormData(formEl));
