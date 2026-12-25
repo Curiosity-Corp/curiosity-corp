@@ -53,7 +53,7 @@
       ? 'Please check your email for a response from us.'
       : 'We could not send your request. Please try again in a moment.';
     if (typeof window.Swal === 'function') {
-      window.Swal({ title: title, type: ok ? 'success' : 'error', html: html, showCloseButton: true });
+      window.Swal.fire({ title: title, icon: ok ? 'success' : 'error', html: html, showCloseButton: true });
     } else {
       window.alert(html.replace(/<[^>]+>/g, ' '));
     }
