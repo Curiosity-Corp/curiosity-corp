@@ -20,10 +20,25 @@ workflow:
 include:
   - project: 'DroidOpsInc/launch-sequence'
     ref: main
-    file: '/pipelines/static-site.yml'
+    file:
+      - '/pipelines/static-site.yml'
+      - '/jobs/sast.yml'
 
 variables:
   GITHUB_REPO: "Curiosity-Corp/curiosity-corp"
   GITHUB_MIRROR_EXTERNAL: "true"
   PREFLIGHT_REQUIRED_TOOLS: "python3"
   PREFLIGHT_COMMANDS: "python3 -I scripts/check_links.py && python3 -I scripts/test_program_pages.py && python3 -I scripts/test_legacy_donation.py"
+
+# Secret scan (Curiosity-Corp/overview#32): merging here publishes the site, and the static-site composition
+# has no scan of its own. The shared job (gitleaks, with Semgrep report-only) blocks on any secret.
+# Waivers for values that are public by design: .gitleaks.toml.
+secret-scan:
+  extends: .sast:scan
+  stage: preflight
+  needs: []
+  variables:
+    GITLEAKS_STRICT: "true"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "gh-pages"'

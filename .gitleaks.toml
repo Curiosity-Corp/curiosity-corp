@@ -1,0 +1,27 @@
+# Waivers for the secret-scan job (Curiosity-Corp/overview#32). The default rules stay on.
+# Keep every entry narrow: one rule, named files, one kind of line. Any other match still fails the scan.
+[extend]
+useDefault = true
+
+# The Power BI "publish to web" link is public by design: every visitor's browser loads it. Its token is
+# base64 that starts like a Grafana key.
+[[rules]]
+id = "grafana-api-key"
+
+[[rules.allowlists]]
+description = "Public Power BI embed link"
+condition = "AND"
+paths = ['''^impact/(data|innovation)\.html$''']
+regexTarget = "line"
+regexes = ['''https://app\.powerbi\.com/view\?r=eyJ''']
+
+# The CAPTCHA site key of the inquiry form is the public half: the browser needs it to show the check.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public CAPTCHA site key"
+condition = "AND"
+paths = ['''^js/formfunnel-inquiry\.js$''']
+regexTarget = "line"
+regexes = ['''^\s*var SITE_KEY = ''']
