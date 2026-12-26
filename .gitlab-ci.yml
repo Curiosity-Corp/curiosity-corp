@@ -8,7 +8,7 @@ include:
 variables:
   PREFLIGHT_REQUIRED_TOOLS: "grep"
   # The README must keep pointing agents at the gh-pages branch.
-  PREFLIGHT_COMMANDS: "grep -q 'gh-pages' README.md"
+  PREFLIGHT_COMMANDS: "grep -q 'gh-pages' README.md && sh scripts/test-secret-scan.sh"
 
 # The production e2e job below also lives here, on main, so the suite is not published on gh-pages.
 # In a PRODUCTION_E2E pipeline the validate-only jobs above run as well; they read only this branch.
@@ -96,3 +96,8 @@ e2e:list:
     - cd e2e
     - npm ci --no-audit --fund=false
     - npx playwright test --list
+
+# Override the inherited job variable so a finding fails the pipeline.
+sast:
+  variables:
+    GITLEAKS_STRICT: "true"

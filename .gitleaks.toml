@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "The fallback GitLab API endpoint is a public URL, not a credential."
+condition = "AND"
+paths = ['''^e2e/production-e2e\.mjs$''']
+regexTarget = "line"
+regexes = ['''(?m)^  const api = env\.CI_API_V4_URL \|\| 'https://git\.developerdojo\.org/api/v4';$''']
