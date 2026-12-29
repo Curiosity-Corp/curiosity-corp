@@ -18,7 +18,7 @@ gh-pages (GitLab MR) → git-mirror-sync → GitHub `Curiosity-Corp/curiosity-co
   (`scripts/check_links.py`, on gh-pages).
 - MR into `main`: launch-sequence `pipelines/validate-only.yml`; preflight requires README to still name gh-pages.
 - `e2e:list` (MR check): `npx playwright test --list` in `e2e/`. No browser.
-- `e2e:production`: only when `PRODUCTION_E2E=true`: 20 minutes after each push to gh-pages (its `live-check` job starts it), or by hand.
+- `e2e:production`: on gh-pages 20 minutes after each push; on `main` only by hand with `PRODUCTION_E2E=true`. Defined once, in `e2e/production.gitlab-ci.yml`.
   Runs `node production-e2e.mjs -- npx playwright test` against the live site. Read-only.
 - Merging to `main` publishes nothing.
 
