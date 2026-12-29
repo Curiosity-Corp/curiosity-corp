@@ -31,6 +31,20 @@ for old in images/logo.avif images/logo.png cause/iblossom.html; do
 done
 
 for page do
+    # Without a hero image the header sits on white. The light header style
+    # supplies dark menu controls, and both default logo sizes must be blue.
+    if ! grep -Fq 'class="hero-area"' "$page"; then
+        if ! grep -Eq '<body class="([^"]* )?header-style2( |")' "$page"; then
+            echo "Missing dark menu on light background in $page" >&2
+            failed=1
+        fi
+        for logo in default-logo default-retina-logo; do
+            if ! grep -Eq "<img [^>]*src=\"[^\"]*images/logo\\.svg\"[^>]*class=\"$logo\"" "$page"; then
+                echo "Missing blue $logo on light background in $page" >&2
+                failed=1
+            fi
+        done
+    fi
     for mark in logo.svg logo_white.svg; do
         if ! grep -Fq "images/$mark" "$page"; then
             echo "Missing CRC mark $mark in $page" >&2
