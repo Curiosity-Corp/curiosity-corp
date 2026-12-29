@@ -18,8 +18,8 @@ gh-pages (GitLab MR) → git-mirror-sync → GitHub `Curiosity-Corp/curiosity-co
   (`scripts/check_links.py`, on gh-pages).
 - MR into `main`: launch-sequence `pipelines/validate-only.yml`; preflight requires README to still name gh-pages.
 - `e2e:list` (MR check): `npx playwright test --list` in `e2e/`. No browser.
-- `e2e:production`: only when `PRODUCTION_E2E=true` (schedules at 08:10, 14:10, 20:10 UTC; kept by
-  `e2e/ensure-production-e2e-schedules.sh`). Runs `node production-e2e.mjs -- npx playwright test` against the live site. Read-only.
+- `e2e:production`: only when `PRODUCTION_E2E=true`: 20 minutes after each push to gh-pages (its `live-check` job starts it), or by hand.
+  Runs `node production-e2e.mjs -- npx playwright test` against the live site. Read-only.
 - Merging to `main` publishes nothing.
 
 ## Traps
@@ -27,8 +27,7 @@ gh-pages (GitLab MR) → git-mirror-sync → GitHub `Curiosity-Corp/curiosity-co
 - Changes on `main` do not reach the site. Only gh-pages does.
 - Never edit or delete `CNAME` on gh-pages.
 - A hand push to GitHub is overwritten by the mirror and leaves GitLab behind (FocusApiary/infrastructure#521).
-- The production smoke posts to Curiosity-Corp/overview#6 when the masked CI variable
-  `CURIOSITY_OVERVIEW_NOTE_TOKEN` is set. Keep the variable and the job.
+- The hourly MASTER walk (hypervoid/admiral) reads `e2e:production` and posts the result on Curiosity-Corp/overview#9. Keep the job's name.
 
 ## Binding decisions
 
