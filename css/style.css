@@ -4819,30 +4819,15 @@ body.boxed .body {
 .blog-grid-item .tag-cloud {
   margin-top: 22px;
 }
-#DonateModal .modal-body {
-  background: #f6f6f6;
-  padding-left: 40px;
-  padding-right: 40px;
-}
-#DonateModal .modal-footer {
-  padding-left: 70px;
-  padding-right: 70px;
-}
+
+
 .donation-form-infocol:first-child label {
   line-height: 30px;
 }
-#DonateModal .modal-dialog {
-  width: 800px;
-}
-#DonateModal .modal-header {
-  position: relative;
-}
-#DonateModal .modal-header h4 {
-  margin-bottom: 20px;
-}
-#DonateModal .modal-header .form-control {
-  margin-bottom: 0;
-}
+
+
+
+
 .total-amount-option {
   text-align: center;
   padding-top: 20px;
@@ -6095,9 +6080,7 @@ body.boxed .body {
   #stories-slider .story-slider-cell {
     height: auto;
   }
-  #DonateModal .modal-dialog {
-    width: 97%;
-  }
+
   .partner-carousel .push-top {
     margin-top: 10px;
   }

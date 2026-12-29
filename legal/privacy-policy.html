@@ -32,7 +32,6 @@
 <link href="../colors/color1.css" rel="stylesheet" type="text/css">
 <!-- SCRIPTS
   ================================================== -->
-<script src="https://js.stripe.com/v3/" defer></script>
 <link rel="icon" href="../images/favicon/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../images/favicon/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
@@ -92,7 +91,6 @@
                     
                 </div>
              	<button type="button" class="visible-sm visible-xs" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-menu"><svg class="icon" aria-hidden="true"><use href="../images/icons.svg#fa-s-bars"></use></svg></button>
-                <div class="header-info-col"><a href="../get-involved/give.html" class="btn btn-primary">Donate</a></div>
                 
                 <nav aria-label="Primary Navigation">
                 <ul class="sf-menu dd-menu float-end" id="primary-menu">
@@ -287,10 +285,8 @@
                                         	<span class="megamenu-sub-title"><svg class="icon" aria-hidden="true"><use href="../images/icons.svg#fa-s-hands-helping"></use></svg> Ways to Help</span>
                                             <ul class="sub-menu">
                                                 <li><a href="../get-involved/volunteer.html">Volunteer</a></li>
-                                                <li><a href="../get-involved/give.html">Give to a Cause</a></li>
                                                 <li><a href="../get-involved/chapter.html">Join a Chapter</a></li>
                                                 <li><a href="../get-involved/advocate.html">Be an Advocate</a></li>
-                                                <li><a href="../get-involved/fundraise.html">Fundraise with Us</a></li>
                                             </ul>
                                         </div>
                                         <div class="col-md-3 megamenu-col">
@@ -313,31 +309,6 @@
                                                     </li>
                                                 </ul>
                                             </div>
-                                        </div>
-                                        <div class="col-md-3 megamenu-col">
-                                        	<span class="megamenu-sub-title"><svg class="icon" aria-hidden="true"><use href="../images/icons.svg#fa-s-donate"></use></svg> Donate to a Cause</span>
-                                            <ul class="widget_recent_causes">
-                                                <li>
-                                                    <a href="#" class="cause-thumb" aria-hidden="true" tabindex="-1">
-                                                       <img src="../images/blossom_square.avif" alt="" class="img-thumbnail" width="248" height="270" decoding="async" loading="lazy">
-                                                        <div data-color="42b8d4">
-                                                            <strong></strong>
-                                                        </div>
-                                                    </a>
-                                                    <h5><a href="https://iblossom.org" target="_blank" data-bs-toggle="modal" data-bs-target="#DonateModal">iBlossom</a></h5>
-                                                    <span class="meta-data">Women Empowerment</span>
-                                                </li>
-                                                <li>
-                                                    <a href="https://ignitecuriosity.org" class="cause-thumb" target="_blank" aria-hidden="true" tabindex="-1">
-                                                        <img src="../images/cause1.avif" alt="" class="img-thumbnail" width="200" height="200" decoding="async" loading="lazy">
-                                                        <div  data-color="42b8d4">
-                                                            <strong></strong>
-                                                        </div>
-                                                    </a>
-                                                    <h5><a href="https://ignitecuriosity.org" target="_blank" data-bs-toggle="modal" data-bs-target="#DonateModal">Ignite Curiosity</a></h5>
-                                                    <span class="meta-data">Alternative Learning</span>
-                                                </li>
-                                            </ul>
                                         </div>
                                         <div class="col-md-3 megamenu-col">
                                         	<span class="megamenu-sub-title"><svg class="icon" aria-hidden="true"><use href="../images/icons.svg#fa-s-drafting-compass"></use></svg> Find An Opportunity</span>
@@ -474,7 +445,7 @@
                         <p>We only collect the categories of personal information below, each tied to a specific purpose and legal basis:</p>
                         <ul>
                             <li><strong>Contact and form data</strong> (name, email, message content, and similar fields you type into the <a href="../get-involved/contact.html">contact</a>, volunteer, advocacy, chapter, or job/internship forms) — used to respond to your inquiry or application. Legal basis: your consent in submitting the form, and our legitimate interest in operating the programs you're contacting us about.</li>
-                            <li><strong>Donation and payment data</strong> (name, email, donation amount, and payment details) collected when you give through the Site — used to process your contribution and send a receipt. Payment details are captured and processed directly by <strong>Stripe</strong>, our payment processor; we do not store your full card number on our own servers. Legal basis: performance of the transaction you initiate (contract), and our legitimate interest in maintaining accurate donor and financial records.</li>
+                            <li><strong>Records of past gifts</strong> (name, email, amount, and related details) from gifts made earlier through the Site, kept for financial recordkeeping. Card details were handled by <strong>Stripe</strong>, the payment processor. The Site does not take gifts online at present.</li>
                             <li><strong>Newsletter sign-up data</strong> (email address, and name if provided) — used to send the updates you sign up for. Form validation and list management run through <strong>Mailchimp</strong>. Legal basis: your consent, withdrawable at any time via the unsubscribe link in every email.</li>
                             <li><strong>Spam-prevention signals</strong> on our forms, via <strong>Google reCAPTCHA</strong>, which may process your IP address and device/browser signals to distinguish human visitors from automated abuse. Legal basis: our legitimate interest in keeping the Site's forms secure and free of abuse.</li>
                             <li><strong>Map interaction data</strong> — our contact page embeds <strong>Google Maps</strong> to show our location; loading it lets Google process standard technical data (e.g., your IP address) under Google's own privacy terms. Legal basis: legitimate interest in providing a usable location reference.</li>
@@ -483,10 +454,10 @@
                         <p>We do not knowingly collect more than the above, and we do not use any automated decision-making or profiling that produces legal or similarly significant effects on you.</p>
 
                         <h3>Cookies</h3>
-                        <p>The Site carries no advertising and sets no non-essential tracking cookies, so it does not use a cookie-consent banner. The only cookies it sets are: the session cookie Stripe's checkout uses to complete a donation, reCAPTCHA's abuse-prevention cookie on a form you are actively submitting, and — only if you click to play an embedded video — cookies YouTube sets once its player loads. Each is either strictly necessary for the feature you're using or set only after your affirmative action of clicking play, so none require a consent mechanism.</p>
+                        <p>The Site carries no advertising and sets no non-essential tracking cookies, so it does not use a cookie-consent banner. The only cookies it sets are: reCAPTCHA's abuse-prevention cookie on a form you are actively submitting, and — only if you click to play an embedded video — cookies YouTube sets once its player loads. Each is either strictly necessary for the feature you're using or set only after your affirmative action of clicking play, so none require a consent mechanism.</p>
 
                         <h3>Who We Share Data With</h3>
-                        <p>We do not sell personal information. We share it only with the service providers named above (Stripe, Mailchimp, and Google — for reCAPTCHA, Maps, and YouTube), each acting as a processor for the specific purpose described, and only to the extent needed to provide that service. These providers are based in or operate infrastructure in the United States and may process data internationally under their own privacy and data-transfer terms; we encourage you to review <a href="https://policies.google.com/privacy" rel="noopener">Google's</a>, <a href="https://stripe.com/privacy" rel="noopener">Stripe's</a>, and <a href="https://mailchimp.com/legal/privacy/" rel="noopener">Mailchimp's</a> privacy policies for how each of them handles data transfers. We otherwise disclose personal information only if required by law, or to protect the rights, property, or safety of the Organization, our users, or the public.</p>
+                        <p>We do not sell personal information. We share it only with the service providers named above (Mailchimp and Google — for reCAPTCHA, Maps, and YouTube), each acting as a processor for the specific purpose described, and only to the extent needed to provide that service. These providers are based in or operate infrastructure in the United States and may process data internationally under their own privacy and data-transfer terms; we encourage you to review <a href="https://policies.google.com/privacy" rel="noopener">Google's</a>, and <a href="https://mailchimp.com/legal/privacy/" rel="noopener">Mailchimp's</a> privacy policies for how each of them handles data transfers. We otherwise disclose personal information only if required by law, or to protect the rights, property, or safety of the Organization, our users, or the public.</p>
 
                         <h3>How Long We Keep It</h3>
                         <p>We keep contact-form and application submissions for as long as reasonably needed to respond to and follow up on your inquiry, typically no more than 24 months. Donation and payment records are kept for as long as required by financial-recordkeeping and tax obligations. Newsletter data is kept until you unsubscribe. You can ask us to delete data sooner at any time, subject to the legal retention exceptions above.</p>
@@ -538,10 +509,8 @@
                     	<h4 class="widgettitle"> Ways to Help</h4>
                         <ul>
                             <li><a href="../get-involved/volunteer.html">Volunteer</a></li>
-                            <li><a href="../get-involved/give.html">Give to a Cause</a></li>
                             <li><a href="../get-involved/chapter.html">Join a Chapter</a></li>
                             <li><a href="../get-involved/advocate.html">Be an Advocate</a></li>
-                            <li><a href="../get-involved/fundraise.html">Fundraise with Us</a></li>
                         </ul>
                     </div>
                 </div>
