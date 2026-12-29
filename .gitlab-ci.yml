@@ -42,3 +42,19 @@ secret-scan:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "gh-pages"'
+
+# Customer view (hypervoid/admiral#123): a push here publishes the site, so it starts the read-only browser suite
+# on main (e2e:production), which waits for the mirror and the Pages build and then opens the live site. It does not
+# hold up this pipeline.
+live-check:
+  stage: deploy
+  needs: []
+  inherit:
+    variables: false
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "gh-pages"'
+  variables:
+    PRODUCTION_E2E: "true"
+  trigger:
+    project: Curiosity-Corp/curiosity-corp
+    branch: main
