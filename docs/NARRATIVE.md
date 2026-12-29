@@ -113,7 +113,7 @@ Before publishing any paragraph, ask: *would a program officer at a federal gran
 
 ### Legal vs. brand name
 - **Full legal name** (use in EIN and tax-status statements, footers, legal pages, formal grant/donor boilerplate): **Curiosity Research Corporation**
-- **Short brand** (use everywhere else — headlines, nav, body copy): **Curiosity Corporation**, or simply **Curiosity Corp** in casual/ecosystem contexts (as already established on overview.html)
+- **Short brand** Use **Curiosity Corp** in casual contexts. Keep the full legal name in formal statements.
 - **Tagline**: **"Igniting Curiosity"** — use as the primary tagline. "Ignite Curiosity" (verb-first, imperative) is the correct form for CTAs and the program name; "Igniting Curiosity" (gerund) is correct for the brand tagline/positioning line. Do not use them interchangeably without thinking about which grammatical role you need.
 
 ### No social media presence

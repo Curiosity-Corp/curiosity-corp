@@ -30,8 +30,8 @@ include:
 variables:
   GITHUB_REPO: "Curiosity-Corp/curiosity-corp"
   GITHUB_MIRROR_EXTERNAL: "true"
-  PREFLIGHT_REQUIRED_TOOLS: "python3"
-  PREFLIGHT_COMMANDS: "python3 -I scripts/check_links.py && python3 -I scripts/test_program_pages.py && python3 -I scripts/test_legacy_donation.py"
+  PREFLIGHT_REQUIRED_TOOLS: "python3 git"
+  PREFLIGHT_COMMANDS: "python3 -I scripts/check_links.py && python3 -I scripts/test_program_pages.py && python3 -I scripts/test_legacy_donation.py && sh scripts/check_public_copy.sh && sh scripts/stage_pages.sh"
 
 # Secret scan (Curiosity-Corp/overview#32): merging here publishes the site, and the static-site composition
 # has no scan of its own. The shared job (gitleaks, with Semgrep report-only) blocks on any secret.

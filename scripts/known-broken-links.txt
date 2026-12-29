@@ -1,22 +1,2 @@
 # Local links that were already broken when scripts/check_links.py was added.
 # Format: <page> -> <link>. Delete a line once that link is fixed; never add one.
-about/dreams.html -> index.html
-about/future.html -> index.html
-about/literacy.html -> index.html
-about/pedagogy.html -> index.html
-about/pedagogy2.html -> index.html
-about/team.html -> index.html
-consortium/index.html -> causes.html
-consortium/index.html -> single-event.html
-legal/payment-terms.html -> index.html
-legal/privacy-policy.html -> index.html
-legal/refund-policy.html -> index.html
-legal/tos.html -> index.html
-legal/typography.html -> index.html
-media/gallery-2cols.html -> index.html
-media/gallery-3cols.html -> index.html
-media/gallery-4cols.html -> index.html
-media/gallery-caption-2cols.html -> index.html
-media/gallery-caption-3cols.html -> index.html
-media/gallery-caption-4cols.html -> index.html
-partner/blog-grid.html -> single-event.html
