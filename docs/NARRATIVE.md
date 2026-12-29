@@ -87,7 +87,7 @@ Before publishing any paragraph, ask: *would a program officer at a federal gran
 ### Pillar 6 — Infrastructure for Trust: Evidence, Audit, Accountability
 **Headline:** *Every claim we make about a student, a program, or an outcome is built to survive an audit.*
 - DreamTrack and the Capstone process exist specifically so funders, universities, and employers can verify outcomes — not take our word for it.
-- Our 501(c)(3) tax-exempt application (EIN 33-3478603) is pending IRS determination — state this plainly rather than implying exempt status already exists. We do not hold a GuideStar rating; do not claim one.
+- CRC has no federal tax exemption and has not applied for it (EIN 33-3478603). Say this plainly. We do not hold a GuideStar rating; do not claim one.
 - This pillar exists because our primary audience — donors and grant officers — fund accountability as much as they fund vision. Pair every visionary claim with an accountability mechanism somewhere on the page.
 
 ### Pillar 7 — Curiosity Beyond Humans: Researching Machine and Sentient Motivation
@@ -103,7 +103,7 @@ Before publishing any paragraph, ask: *would a program officer at a federal gran
 
 **Donors.** Speak to the donor as someone investing in a research-grade institution, not a charity case. Lead with the caliber of the team (AI, aerospace, physics, Silicon Valley) and the originality of the methods (S.P.A.R.K., Dream Quest, Curiosity Coaches) before asking for anything. Make the ask feel like joining a syndicate behind an inevitable shift in education, not rescuing an underfunded program. Always close with a concrete, auditable use of funds (a named program, a named cohort, a named tool) — never a vague "help us help kids."
 
-**Government & grant agencies.** This audience reads for risk and verifiability before they read for vision. Front-load specificity: named frameworks, named disciplines, named outcomes infrastructure (DreamTrack, Capstone), and EIN/501(c)(3)-pending boilerplate — be direct that the exemption determination is pending IRS review rather than implying it's already granted. We do not hold a GuideStar rating; do not reference one. Use the Kardashev/next-century framing as the closing rationale for *why this matters at policy scale*, not as the opening hook — grant reviewers are convinced by mechanism first, vision second. Reference workforce pipeline and literacy outcomes in language that maps cleanly onto grant rubrics (STEM workforce development, literacy advancement, emerging-technology education). This audience also includes research funders and family-policy grant makers relevant to Kingineering — treat that program's research framing (a study of the kinship unit's effect on curiosity and learning outcomes) the same way: mechanism first, civilizational stakes second.
+**Government & grant agencies.** This audience reads for risk and verifiability before they read for vision. Front-load specificity: named frameworks, named disciplines, named outcomes infrastructure (DreamTrack, Capstone), and the EIN and tax-status boilerplate — be direct that CRC has not applied for and does not have federal tax exemption. We do not hold a GuideStar rating; do not reference one. Use the Kardashev/next-century framing as the closing rationale for *why this matters at policy scale*, not as the opening hook — grant reviewers are convinced by mechanism first, vision second. Reference workforce pipeline and literacy outcomes in language that maps cleanly onto grant rubrics (STEM workforce development, literacy advancement, emerging-technology education). This audience also includes research funders and family-policy grant makers relevant to Kingineering — treat that program's research framing (a study of the kinship unit's effect on curiosity and learning outcomes) the same way: mechanism first, civilizational stakes second.
 
 **Partners (schools, businesses, NGOs, IGOs, institutions).** Speak peer-to-peer, institution-to-institution. Emphasize what Curiosity Research Corporation brings that a partner cannot build alone: original pedagogical IP (S.P.A.R.K., Dream Quest), an AI-coaching infrastructure, and a direct line into the Silicon Valley / frontier-tech talent pipeline. Frame partnership as co-investment in shared infrastructure (the Consortium, the Hive, the Coaches network) rather than a vendor relationship. For corporate partners specifically, foreground the workforce-pipeline angle — they are recruiting from what we build. Two offerings sharpen this audience further: **Curiosity Campus** speaks to institutions (colleges, universities, training bodies) evaluating a white-label curriculum and accreditation pathway — lead with the software, the D365 Education Accelerator foundation, and the Hackney University proof point. **Curiosity Community** speaks to regional partners — libraries, outreach organizations, local advocacy groups — as fellow institution-builders in a specific place, not program beneficiaries.
 
@@ -112,7 +112,7 @@ Before publishing any paragraph, ask: *would a program officer at a federal gran
 ## 5. Approved Terminology & Naming Rules
 
 ### Legal vs. brand name
-- **Full legal name** (use in EIN/501(c)3 statements, footers, legal pages, formal grant/donor boilerplate): **Curiosity Research Corporation**
+- **Full legal name** (use in EIN and tax-status statements, footers, legal pages, formal grant/donor boilerplate): **Curiosity Research Corporation**
 - **Short brand** (use everywhere else — headlines, nav, body copy): **Curiosity Corporation**, or simply **Curiosity Corp** in casual/ecosystem contexts (as already established on overview.html)
 - **Tagline**: **"Igniting Curiosity"** — use as the primary tagline. "Ignite Curiosity" (verb-first, imperative) is the correct form for CTAs and the program name; "Igniting Curiosity" (gerund) is correct for the brand tagline/positioning line. Do not use them interchangeably without thinking about which grammatical role you need.
 
@@ -158,13 +158,13 @@ Donations are mid-migration: the current Donorbox links remain live temporarily 
 
 When in doubt about a program's current description, treat `overview.html` as canonical over any older page copy for the pre-v2.0 programs — it is the most recently authored and reflects the corrected positioning. For the three v2.0 offerings, this document (Section 6) is canonical until `overview.html` is updated to include them.
 
-### EIN / 501(c)(3) boilerplate — corrected phrasing
-Curiosity Research Corporation's 501(c)(3) application is filed and **pending IRS determination** — it does not yet hold tax-exempt status, and contributions are not yet tax-deductible. The EIN (33-3478603) is real and already issued; it is not the same thing as exempt status, and copy must not conflate the two. Never write "is a 501(c)3," "registered 501(c)3," or "tax-exempt" in the present tense — always qualify with "pending IRS determination" or equivalent. Use this as the base pattern for legal/footer/donation contexts, adjusting only for character count constraints:
+### EIN and tax status boilerplate
+Curiosity Research Corporation is a West Virginia nonprofit corporation. It has not applied for and does not have federal tax exemption, and gifts are not tax-deductible as gifts to a 501(c)(3). The EIN (33-3478603) is issued; an EIN is not exempt status. Never write that CRC is a 501(c)(3), is tax-exempt, has applied, or that a gift is deductible. Use this as the base pattern for legal, footer and donation contexts:
 
-> Curiosity Research Corporation's 501(c)(3) tax-exempt application is pending IRS determination (EIN 33-3478603). Contributions are not yet tax-deductible; if exemption is granted, they may be deductible retroactively to the extent allowed by law. No goods or services were provided in exchange for your contribution.
+> Curiosity Research Corporation is a West Virginia nonprofit corporation (EIN 33-3478603). It has not applied for and does not have federal tax exemption. Gifts are not tax-deductible as gifts to a 501(c)(3). No goods or services were provided in exchange for your contribution.
 
 Short footer form (where space is constrained):
-> We are a Non-Profit Organization headquartered in USA. Our 501(c)(3) tax-exempt status is pending IRS determination. Tax ID: 33-3478603
+> We are a West Virginia nonprofit corporation. We have not applied for and do not have federal tax exemption. Gifts are not tax-deductible as gifts to a 501(c)(3). EIN: 33-3478603
 
 ---
 
@@ -235,15 +235,15 @@ Three named offerings were added to the Curiosity ecosystem in this update. They
 > Igniting Curiosity — the research institute studying what makes humans, and machines, want to learn.
 
 **About blurb (2 sentences):**
-> Curiosity Research Corporation is a research institute with a pending 501(c)(3) application that studies the psychology of curiosity — what sparks it, what pedagogy sustains it, and how models like the flip-school must evolve to keep learners motivated — and turns those findings into the coaching, curriculum, and community programs that put the research into practice. Because our research charter includes AI, we build pedagogy for machines and other sentient systems alongside our work for human learners, on the way to a more curious civilization.
+> Curiosity Research Corporation is a nonprofit research institute that studies the psychology of curiosity — what sparks it, what pedagogy sustains it, and how models like the flip-school must evolve to keep learners motivated — and turns those findings into the coaching, curriculum, and community programs that put the research into practice. Because our research charter includes AI, we build pedagogy for machines and other sentient systems alongside our work for human learners, on the way to a more curious civilization.
 
 **~50-word org description:**
-> Curiosity Research Corporation is a research institute with a pending 501(c)(3) application studying what makes minds curious — the psychology of curiosity, the pedagogy that ignites it, and how models like the flip-school must evolve to sustain it. Our research charter spans human and machine learners, feeding programs from Curiosity Coaches to Curiosity Campus and Curiosity Community.
+> Curiosity Research Corporation is a nonprofit research institute studying what makes minds curious — the psychology of curiosity, the pedagogy that ignites it, and how models like the flip-school must evolve to sustain it. Our research charter spans human and machine learners, feeding programs from Curiosity Coaches to Curiosity Campus and Curiosity Community.
 
 **~120-word org description:**
-> Curiosity Research Corporation is a research institute with a pending 501(c)(3) application, built on a single governing question: what makes a mind — human or machine — curious, and how do you keep it that way? We study the psychology of curiosity, design and test the pedagogical methods that spark it, and investigate how learning models, from the traditional classroom to the flip-school, must evolve to sustain motivation. Our research charter extends beyond human learners: we build AI pedagogy, researching what makes computational and other sentient systems curious and motivated to learn. That research becomes practice through programs like the S.P.A.R.K. framework, Dream Quest, and AI-driven Curiosity Coaches, and through initiatives like Kingineering, Curiosity Campus, and Curiosity Community — on the way to a more curious civilization.
+> Curiosity Research Corporation is a nonprofit research institute, built on a single governing question: what makes a mind — human or machine — curious, and how do you keep it that way? We study the psychology of curiosity, design and test the pedagogical methods that spark it, and investigate how learning models, from the traditional classroom to the flip-school, must evolve to sustain motivation. Our research charter extends beyond human learners: we build AI pedagogy, researching what makes computational and other sentient systems curious and motivated to learn. That research becomes practice through programs like the S.P.A.R.K. framework, Dream Quest, and AI-driven Curiosity Coaches, and through initiatives like Kingineering, Curiosity Campus, and Curiosity Community — on the way to a more curious civilization.
 
-**Corrected 501(c)(3) / EIN statement:** see Section 5 above — use verbatim in legal, footer, and donation-form contexts. Note the status is pending IRS determination, not yet granted.
+**EIN and tax status statement:** see Section 5 above — use verbatim in legal, footer, and donation-form contexts.
 
 ---
 
@@ -317,3 +317,4 @@ Use this same pattern (identify the platitude → name the mechanism → keep th
 ---
 
 *End of Narrative Bible v2.0. Content agents: when a page's existing copy conflicts with anything above, this document wins. When a real fact (statistic, partner name, date) is uncertain, flag it to the team lead rather than inventing or guessing.*
+
