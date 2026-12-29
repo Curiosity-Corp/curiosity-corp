@@ -79,19 +79,12 @@ for (const { path, what } of PAGES) {
 // Newsletter sign-ups must never go back to the pre-rebrand Tao Learning Mailchimp list
 // (Curiosity-Corp/curiosity-corp#24): these 17 pages carried a form that posted to
 // taolearning.us3.list-manage.com until !8 removed it. Read-only: forms are inspected, never submitted.
-const FORMER_MAILCHIMP_PAGES: ReadonlyArray<string> = [
+const RETAINED_SIGNUP_PATHS = [
   '/index.html',
   '/about/pedagogy.html',
-  '/cause/iblossom.html',
   '/get-involved/volunteer.html',
   '/impact/mission.html',
   '/info/index.html',
-  '/info/mail.html',
-  '/info/mail_orig.html',
-  '/info/mailnew.html',
-  '/info/tli_invitation.html',
-  '/info/welcome.html',
-  '/info/welcome2.html',
   '/partner/corporation.html',
   '/partner/higher-education.html',
   '/partner/ngo.html',
@@ -99,9 +92,21 @@ const FORMER_MAILCHIMP_PAGES: ReadonlyArray<string> = [
   '/partner/sme.html',
 ];
 
+// Curiosity-Corp/overview#43 retired seven former signup pages and the confirmation page.
+const RETIRED_PAGES = [
+  '/cause/iblossom.html',
+  '/get-involved/success.html',
+  '/info/mail.html',
+  '/info/mail_orig.html',
+  '/info/mailnew.html',
+  '/info/tli_invitation.html',
+  '/info/welcome.html',
+  '/info/welcome2.html',
+];
+
 const THIRD_PARTY_LIST = /(^|\.)(list-manage\.com|chimpstatic\.com|mailchimp\.com)$/i;
 
-for (const path of FORMER_MAILCHIMP_PAGES) {
+for (const path of [...RETAINED_SIGNUP_PATHS, ...RETIRED_PAGES]) {
   test(`${path} sends no sign-up to a third-party Mailchimp list (#24)`, async ({ page }) => {
     const requests: string[] = [];
     await page.route(BLOCKED, (route) => route.abort());
@@ -110,7 +115,8 @@ for (const path of FORMER_MAILCHIMP_PAGES) {
       if (THIRD_PARTY_LIST.test(hostname)) requests.push(request.url());
     });
     const response = await page.goto(path, { waitUntil: 'load' });
-    expect(response?.status(), path).toBe(200);
+    expect(response?.status(), path).toBe(RETIRED_PAGES.includes(path) ? 404 : 200);
+    expect(response?.request().redirectedFrom(), path).toBeNull();
     // form.action is the resolved absolute URL, so relative and protocol-relative actions are covered.
     const actions = await page.evaluate(() => Array.from(document.forms).map((form) => form.action));
     const listActions = actions.filter((action) => {
@@ -124,3 +130,32 @@ for (const path of FORMER_MAILCHIMP_PAGES) {
     expect(requests, 'requests to Mailchimp hosts').toEqual([]);
   });
 }
+
+test('the public sitemap lists retained pages and omits retired URLs', async ({ request }) => {
+  const response = await request.get('/sitemap.xml', { maxRedirects: 0 });
+  expect(response.status()).toBe(200);
+  const sitemap = await response.text();
+  for (const path of RETAINED_SIGNUP_PATHS) {
+    const canonical = path === '/index.html' ? '/' : path;
+    expect(sitemap).toContain(`<loc>https://curiositycorp.org${canonical}</loc>`);
+  }
+  for (const path of RETIRED_PAGES) expect(sitemap).not.toContain(path);
+});
+
+test('old briefs and repository documents are absent from Pages', async ({ request }) => {
+  for (const path of [
+    '/briefs/costa_rica_ignite_curiosity.pdf',
+    '/briefs/dlt_proposal.pdf',
+    '/briefs/pakistan_education_summit.pdf',
+    '/briefs/silk_women_public.pdf',
+    '/briefs/uzbek_complete2.pdf',
+    '/README.md',
+    '/docs/NARRATIVE.md',
+    '/Overview.md',
+    '/image-manifest.csv',
+    '/style.txt',
+  ]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(404);
+  }
+});
