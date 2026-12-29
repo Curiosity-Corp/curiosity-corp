@@ -1,4 +1,4 @@
-Curiosity Corporation Vision
+Curiosity Research Corporation Vision
 =======
 
 ## P-20 Education Initiative
