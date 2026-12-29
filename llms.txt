@@ -1,6 +1,6 @@
 # Curiosity Research Corporation
 
-> Curiosity Research Corporation is a research institute with a 501(c)(3) application pending IRS determination, studying the psychology of curiosity in humans and machines to engineer the pedagogy of the next century.
+> Curiosity Research Corporation is a nonprofit research institute, studying the psychology of curiosity in humans and machines to engineer the pedagogy of the next century.
 
 ## Key pages
 - [Home](https://curiositycorp.org/): Overview of the mission, research charter, and current programs.
@@ -24,7 +24,7 @@
 
 ## Organization facts
 - Legal name: Curiosity Research Corporation (also referred to as Curiosity Corporation).
-- Tax status: 501(c)(3) tax-exempt application pending IRS determination — not yet a determined/approved tax-exempt organization. EIN 33-3478603.
+- Tax status: West Virginia nonprofit corporation. No federal tax exemption has been applied for or granted. Gifts are not tax-deductible as gifts to a 501(c)(3). EIN 33-3478603.
 - Address: 200 Henrietta St, Ravenswood, WV 26164, USA.
 - Phone: +1 929-229-2917.
 - Focus: research into the psychology of curiosity and the pedagogy that sparks it, for human learners and for AI/machine learning systems.
