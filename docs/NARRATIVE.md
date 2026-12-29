@@ -120,7 +120,7 @@ Before publishing any paragraph, ask: *would a program officer at a federal gran
 The organization maintains **no social media presence of any kind.** This is a firm constraint, not a style preference.
 - Do not write "Follow us," "Like us," "Connect with us on," or any other social-CTA copy, anywhere on the site.
 - Do not reference, link to, or imply accounts on Twitter/X, Facebook, Instagram, YouTube, LinkedIn, or any other platform — even where legacy template markup (footer icon rows, embedded timelines, "Tao Playlists" video widgets) currently has them. Those elements get removed when a page is rewritten, not relabeled.
-- Footer and contact sections should route visitors to **email, the website itself, and donate/contact CTAs only.** Where current pages have a social-icon row in the footer, the rewritten footer drops it rather than re-skinning it.
+- Footer and contact sections should route visitors to **email, the website itself, and contact CTAs only.** Where current pages have a social-icon row in the footer, the rewritten footer drops it rather than re-skinning it.
 - This applies even to legacy social handles that *aren't* Tao-branded (e.g., any current Curiosity-branded account) — the rule is no social presence, not just no Tao-branded social presence.
 
 ### Banned terms — remove on sight, anywhere they appear
@@ -129,11 +129,8 @@ The organization maintains **no social media presence of any kind.** This is a f
 - "P-20+ Initiative" — retire. If the K-through-career scope needs naming, describe it directly ("from first spark to career-ready mastery") rather than using this jargon term, which carries no brand equity and reads as bureaucratic rather than visionary.
 - "Forest School pedagogy" and other unexplained pedagogy-of-the-week namedrops — do not reintroduce unless tied to a real, current program.
 
-### Donation platform language
-Donations are mid-migration: the current Donorbox links remain live temporarily while a move to a standard, Stripe-based donation platform is tracked as a separate workstream. This affects copy as follows:
-- Keep all donor-facing CTAs **generic** — "Donate," "Give," "Support the Mission," "Fund the Next Frontier" — and point them at the existing donate page/link/modal already wired into the site.
-- **Never name a specific donation provider in copy** (no "Donate via Donorbox," no "Powered by Stripe," etc.) anywhere on the page — not in headlines, body copy, button labels, or alt text. The backend can change without copy needing a rewrite.
-- The only place a provider's own branding may legitimately appear is inside that provider's own embedded widget chrome (e.g., a Stripe card-element form), which is implementation, not copy — leave it untouched and don't write around it.
+### Gifts
+CRC does not take gifts online at present. Do not add donate buttons, forms, fundraising asks or a payment script. It may come back only after CRC has its own bank and payment account, decided by its directors (Curiosity-Corp/curiosity-corp#6).
 
 ### Program & property names (use exactly as styled; pull descriptions from `overview.html` when writing about them)
 - **Curiosity Corp** — the parent hub/nonprofit (this site)
@@ -265,11 +262,11 @@ For every paragraph of existing copy:
 5. Remove all Lorem ipsum, "coming soon," and placeholder stat blocks. If real data doesn't exist for a claim, write the qualitative version and flag the gap to the team lead rather than inventing numbers.
 
 ### Step 3 — CTA conventions by audience
-- **Donor-facing CTAs:** "Fund the Next Frontier," "Invest in Igniting Curiosity," "Back the Mission" — avoid generic "Donate Now" where a more specific alternative fits the space; keep "Donate Now" only on the actual payment modal/button itself for clarity.
+- **No donor-facing CTAs.** See Section 5, "Gifts".
 - **Grant/government-facing CTAs:** "Request Our Program Brief," "Review Our Outcomes," "Partner on Policy" — these should route to or imply a credibility-first resource (briefs, data, strategy), not a generic contact form.
 - **Partner-facing CTAs:** "Become a Partner," "Co-Build the Curriculum," "Join the Consortium" — emphasize collaboration framing over transaction framing.
 - General rule: every CTA should make explicit *what kind of relationship* the visitor is starting, matched to their audience segment from Section 4.
-- Reminder: no CTA on any page should route to or reference social media (see Section 5, "No social media presence"), and no donation CTA should name a specific payment/donation provider (see Section 5, "Donation platform language").
+- Reminder: no CTA on any page should route to or reference social media (see Section 5, "No social media presence").
 
 ### Step 4 — Before/After examples
 

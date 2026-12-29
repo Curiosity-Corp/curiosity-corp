@@ -92,7 +92,6 @@
                     
                 </div>
              	<button type="button" class="visible-sm visible-xs" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-menu"><svg class="icon" aria-hidden="true"><use href="../images/icons.svg#fa-s-bars"></use></svg></button>
-                <div class="header-info-col"><a href="../get-involved/give.html" class="btn btn-primary">Donate</a></div>
                 
                 <nav aria-label="Primary Navigation">
                 <ul class="sf-menu dd-menu float-end" id="primary-menu">
@@ -287,10 +286,8 @@
                                         	<span class="megamenu-sub-title"><svg class="icon" aria-hidden="true"><use href="../images/icons.svg#fa-s-hands-helping"></use></svg> Ways to Help</span>
                                             <ul class="sub-menu">
                                                 <li><a href="../get-involved/volunteer.html">Volunteer</a></li>
-                                                <li><a href="../get-involved/give.html">Give to a Cause</a></li>
                                                 <li><a href="../get-involved/chapter.html">Join a Chapter</a></li>
                                                 <li><a href="../get-involved/advocate.html">Be an Advocate</a></li>
-                                                <li><a href="../get-involved/fundraise.html">Fundraise with Us</a></li>
                                             </ul>
                                         </div>
                                         <div class="col-md-3 megamenu-col">
@@ -313,31 +310,6 @@
                                                     </li>
                                                 </ul>
                                             </div>
-                                        </div>
-                                        <div class="col-md-3 megamenu-col">
-                                        	<span class="megamenu-sub-title"><svg class="icon" aria-hidden="true"><use href="../images/icons.svg#fa-s-donate"></use></svg> Donate to a Cause</span>
-                                            <ul class="widget_recent_causes">
-                                                <li>
-                                                    <a href="#" class="cause-thumb" aria-hidden="true" tabindex="-1">
-                                                       <img src="../images/blossom_square.avif" alt="" class="img-thumbnail" width="248" height="270" decoding="async" loading="lazy">
-                                                        <div data-color="42b8d4">
-                                                            <strong></strong>
-                                                        </div>
-                                                    </a>
-                                                    <h5><a href="https://iblossom.org" target="_blank" data-bs-toggle="modal" data-bs-target="#DonateModal">iBlossom</a></h5>
-                                                    <span class="meta-data">Women Empowerment</span>
-                                                </li>
-                                                <li>
-                                                    <a href="https://ignitecuriosity.org" class="cause-thumb" target="_blank" aria-hidden="true" tabindex="-1">
-                                                        <img src="../images/cause1.avif" alt="" class="img-thumbnail" width="200" height="200" decoding="async" loading="lazy">
-                                                        <div  data-color="42b8d4">
-                                                            <strong></strong>
-                                                        </div>
-                                                    </a>
-                                                    <h5><a href="https://ignitecuriosity.org" target="_blank" data-bs-toggle="modal" data-bs-target="#DonateModal">Ignite Curiosity</a></h5>
-                                                    <span class="meta-data">Alternative Learning</span>
-                                                </li>
-                                            </ul>
                                         </div>
                                         <div class="col-md-3 megamenu-col">
                                         	<span class="megamenu-sub-title"><svg class="icon" aria-hidden="true"><use href="../images/icons.svg#fa-s-drafting-compass"></use></svg> Find An Opportunity</span>
@@ -471,7 +443,6 @@
                           			<li class="list-group-item">Trained volunteer coaches with real business experience</li>
                           			<li class="list-group-item">Delivered in-person and online for global reach</li>
                           		</ul>
-                               	<a href="#" class="btn btn-primary btn-block" data-bs-toggle="modal" data-bs-target="#DonateModal">Donate Now</a>
                             </div>
                         </div>
                         <p>We unite women with practical tools, community-building practices, and sustainable strategies for their families, with expertise in the MENAP region, Asia, and the Americas. We teach the fundamentals of bootstrapping and the strategies that make small, self-funded businesses succeed.</p>
@@ -625,10 +596,8 @@
                     	<h4 class="widgettitle"> Ways to Help</h4>
                         <ul>
                             <li><a href="../get-involved/volunteer.html">Volunteer</a></li>
-                            <li><a href="../get-involved/give.html">Give to a Cause</a></li>
                             <li><a href="../get-involved/chapter.html">Join a Chapter</a></li>
                             <li><a href="../get-involved/advocate.html">Be an Advocate</a></li>
-                            <li><a href="../get-involved/fundraise.html">Fundraise with Us</a></li>
                         </ul>
                     </div>
                 </div>
@@ -658,90 +627,11 @@
   	</div>
     </footer>
   	<a id="back-to-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="../images/icons.svg#fa-s-angle-double-up"></use></svg></a></div>
-<!-- Donate Form Modal -->
-<div class="modal fade" id="DonateModal" tabindex="-1" role="dialog" data-bs-backdrop="static">
-  	<div class="modal-dialog" role="document">
-    	<div class="modal-content">
-            <form action="#" method="post" id="payment-form">
-      		<div class="modal-header">
-        		<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        		<div class="row">
-                    <div class="col-md-6 col-sm-6 total-amount-option">
-                        <h4>Choose an amount</h4>
-                        <ul class="predefined-amount">
-                            <li><label><input type="radio" name="total-amount" onclick="updateForm(this);" value="500">$5</label></li>
-                            <li><label><input type="radio" name="total-amount" onclick="updateForm(this);" value="2500" checked="checked">$25</label></li>
-                            <li><label><input type="radio" name="total-amount" onclick="updateForm(this);" value="9900">$99</label></li>
-                            <li><label><input type="radio" name="total-amount" onclick="updateForm(this);" value="50000">$500</label></li>
-                            <li><label><input type="radio" name="total-amount" onclick="updateForm(this);" value="200000">$2000</label></li>
-                        </ul>
-                    </div>
-                    <div class="col-md-6 col-sm-6 total-amount-option">
-                        <h4>Frequency</h4>
-                        <div class="predefined-amount2 predefined-amount">
-                            <div class="d-flex align-items-center gap-2 bt-switch-group">
-                                <span class="small text-muted">One-Time</span>
-                                <div class="form-check form-switch mb-0">
-                                    <input class="form-check-input" type="checkbox" role="switch" name="subscription" id="subscription">
-                                </div>
-                                <span class="small text-muted">Monthly</span>
-                            </div>
-                        </div>
-                    </div>
-               	</div>
-            </div>
-      		<div class="modal-body">
-       			<div class="row">
-                    <div class="col-md-6 col-sm-6 donation-form-infocol">
-                        <h4>Personal info</h4>
-                        <label for="cardholder-name" class="sr-only">Full Name</label>
-                                        <input type="text" class="form-control" placeholder="Full Name" name="name" id="cardholder-name" autocomplete="name" required aria-required="true">
-                        <label for="email" class="sr-only">Email Address</label>
-                                        <input type="email" class="form-control" placeholder="Email Address" name="email" id="email" autocomplete="email" required aria-required="true">
-                        <label for="tel" class="sr-only">Phone Number</label>
-                                        <input type="tel" class="form-control" placeholder="Phone Number" name="tel" id="tel" autocomplete="tel" inputmode="tel">
-                        <div>
-                            <input id="membership" class="checkbox-style" name="membership" type="checkbox">
-                            <label for="membership" class="checkbox-style-1-label checkbox-small" style="font-weight:normal;">Register as a Member</label>
-                            </div>
-                    </div>
-                	<div class="col-md-6 col-sm-6 donation-form-infocol">
-                        <h4>Billing Details</h4>
-                        <div class="form-control"  id="card-element"></div>
-                        <label for="address" class="sr-only">Address</label>
-                                        <input type="text" class="form-control" placeholder="Address" name="Address" id="address" autocomplete="address-line1">
-       					<div class="row">
-                			<div class="col-md-8 col-sm-8 col-8">
-                        		<label for="city" class="sr-only">City</label>
-                                                <input type="text" class="form-control" placeholder="City" name="city" id="city" autocomplete="address-level2">
-                            </div>
-                			<div class="col-md-4 col-sm-4 col-4">
-                        		<label for="state" class="sr-only">State</label>
-                                                <input type="text" class="form-control" placeholder="State" name="state" id="state" autocomplete="address-level1">
-                            </div>
-                    	</div>
-                    </div>
-                 </div>
-      		</div>
-      		<div class="modal-footer text-align-center">
-                <button type="button" class="btn btn-primary" id="card-button">Make your donation now</button>
-                <div class="spacer-10"></div>
-                <div id="card-errors" role="alert" class="text-center alert-error"></div>
-                <div class="spacer-10"></div>
-                <p class="small">
-                <br>Curiosity Research Corporation is a West Virginia nonprofit corporation (EIN 33-3478603). It has not applied for and does not have federal tax exemption.<br>Gifts are not tax-deductible as gifts to a 501(c)(3).<br>No goods or services were provided in exchange for your contribution.</p>
-              </div>
-            </form>
-            <script src="https://js.stripe.com/v3/" defer></script>
-    	</div>
-  	</div>
-</div>
 <script src="../vendor/glightbox/glightbox.min.js" defer></script> <!-- GLightbox -->
 <script src="../js/bootstrap.js" defer></script> <!-- UI -->
 <script src="../js/init.js" defer></script> <!-- All Scripts -->
 <script src="../js/lite-embed.js" defer></script> <!-- YouTube facade -->
 <script src="../js/circle-progress.js" defer></script> <!-- Circle Progress Bars -->
-<script src="../js/client.js" defer></script> <!-- Krashnik Stripe Integration -->
 <script src="../js/copyright-year.js" defer></script>
 </body>
 </html>

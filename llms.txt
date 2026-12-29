@@ -16,8 +16,8 @@
 - [Our Mission](https://curiositycorp.org/impact/mission.html): The governing vision — make the world more curious — and the research charter covering human and machine learners alike.
 - [Our Impact](https://curiositycorp.org/impact/index.html): How impact is measured, including named programs and auditable evidence infrastructure (the DreamTrack portfolio system).
 - [Partner with Us](https://curiositycorp.org/partner/index.html): Institutional partnerships with K-12 schools, universities, corporations, and intergovernmental bodies.
-- [Get Involved](https://curiositycorp.org/get-involved/index.html): Ways to donate, volunteer, advocate, fundraise, or start a Curiosity Chapter.
-- [Give](https://curiositycorp.org/get-involved/give.html): Fund the S.P.A.R.K. framework, Curiosity Coaches, and the DreamTrack portfolio system.
+- [Get Involved](https://curiositycorp.org/get-involved/index.html): Ways to volunteer, advocate, or start a Curiosity Chapter.
+- [Give](https://curiositycorp.org/get-involved/give.html): CRC does not take gifts online at present.
 - [Contact](https://curiositycorp.org/get-involved/contact.html): Reach the team — donors, grant officers, partners, press, and prospective volunteers.
 - [News & Insights](https://curiositycorp.org/news/index.html): Thought leadership on frontier pedagogy and the workforce pipeline the organization is building.
 - [Convenings & Briefings](https://curiositycorp.org/events/index.html): Frontier-pedagogy briefings, program showcases, and partner convenings.
