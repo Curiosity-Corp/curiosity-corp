@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="camps" viewBox="0 0 64 64">
+    <g fill="none" stroke="#123d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#87bfbb" d="m24 20 19 5 15 28H42Z"/>
+      <path d="M4 53h56M6 53l22-40m-8 0 22 40M15 53l9-17 9 17M24 36v-6"/>
+      <path fill="#df602b" stroke="none" d="M43 4q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Zm12 12q.5 4.5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-.5 5-5Z"/>
+      <circle cx="10" cy="23" r="2" fill="#df602b" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="coaches" viewBox="0 0 64 64">
+    <g fill="none" stroke="#123d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#87bfbb" d="M44 25h4a11 11 0 0 1 11 11v3a11 11 0 0 1-7 10l2 8-12-7H31a11 11 0 0 1-11-11v-3h13a11 11 0 0 0 11-11Z"/>
+      <path d="M16 9h17a11 11 0 0 1 11 11v5a11 11 0 0 1-11 11H22L10 43l2-8a11 11 0 0 1-7-10v-5A11 11 0 0 1 16 9Z"/>
+      <g fill="#df602b" stroke="none">
+        <circle cx="15.5" cy="22.5" r="2.6"/>
+        <circle cx="24.5" cy="22.5" r="2.6"/>
+        <circle cx="33.5" cy="22.5" r="2.6"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="cottages" viewBox="0 0 64 64">
+    <g fill="none" stroke="#123d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#87bfbb" d="m50 8-8 17h4l-5 10h4l-5 10h20l-5-10h4l-5-10h4Z"/>
+      <path d="M50 45v9M4 54h56M9 30v24m25 0V30M5 33l16.5-16L38 33M12 26v-9h5v4"/>
+      <path fill="#df602b" d="M17 54V39h9v15"/>
+      <circle cx="21.5" cy="30" r="2.8"/>
+    </g>
+  </symbol>
+  <symbol id="dreamtrack" viewBox="0 0 64 64">
+    <g fill="none" stroke="#123d52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#87bfbb" d="M9 18H4v35q15-3 28 2 13-5 28-2V18h-5v29q-13-2-23 5-10-7-23-5Z"/>
+      <path d="M9 47V11q13-2 23 5 10-7 23-5v36M32 16v36"/>
+      <path fill="#df602b" stroke="none" d="M40 11q4-1 9-1v19l-4.5-4-4.5 4Z"/>
+      <path d="M15 21q6 0 11 3m-11 5q6 0 11 3m-11 5q4 0 7 1.3"/>
+    </g>
+  </symbol>
+</svg>
