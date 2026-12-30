@@ -7,8 +7,8 @@
 #   -> GitHub Actions (.github/workflows/pages.yml) publishes it to GitHub Pages
 #   -> Cloudflare (proxied DNS) serves curiositycorp.org.
 # This pipeline therefore pushes nothing to GitHub itself: GITHUB_MIRROR_EXTERNAL makes the
-# launch-sequence mirror job say so instead of needing a token. The GitLab Pages job only runs on a
-# protected `demo` branch, which this repo does not have.
+# launch-sequence mirror job say so instead of needing a token. The shared Pages job remains protected.
+# The private #29 draft preview below never pushes to a release branch.
 #
 # Merge requests run `lint`, which fails on any new dead local link (scripts/check_links.py).
 
@@ -66,3 +66,27 @@ e2e:production:
   before_script:
     - git fetch --quiet --depth 1 origin main
     - git checkout --quiet FETCH_HEAD -- e2e
+
+# Review only. This private project has no custom GitLab Pages domain.
+# Use the same allow-listed site export as production, without the public CNAME.
+crc-draft-preview:
+  stage: deploy
+  image: $PREFLIGHT_IMAGE
+  resource_group: crc-draft-preview
+  rules:
+    - if: >-
+        $CI_PIPELINE_SOURCE == "merge_request_event" &&
+        $CI_PROJECT_VISIBILITY == "private" &&
+        $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID &&
+        $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "gh-pages" &&
+        $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "agent/hhw-0a16841f/29-ceo-preview" &&
+        $CI_MERGE_REQUEST_DRAFT == "true"
+  script:
+    - sh scripts/stage_pages.sh review
+    - mv review/site/CNAME review/CNAME
+    - mv review/site public
+  pages:
+    publish: public
+    expire_in: 2 weeks
+  artifacts:
+    paths: [public]
